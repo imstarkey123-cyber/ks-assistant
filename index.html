@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кадровый Ассистент · Правительство Москвы</title>
+<style>
+:root{
+  --paper:#F6F2EC; --card:#FFFFFF; --ink:#241F1A; --soft:#5C544B;
+  --mute:#938A7E; --line:#E3DBD0; --terra:#B0552F; --terra-d:#8E3F1F;
+  --sage:#5F6F5A; --gold:#C08A2D; --green:#3E7A4E; --red:#B0392B;
+  --wash:#FBF8F3;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);
+  display:flex;flex-direction:column;overflow:hidden;font-size:16px;line-height:1.5;}
+
+/* HEADER */
+.head{background:var(--ink);color:#F6F2EC;padding:0 32px;height:62px;display:flex;align-items:center;gap:16px;flex-shrink:0;}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--terra);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;letter-spacing:.5px;}
+.brand{font-size:19px;font-weight:700;letter-spacing:.3px;}
+.brand small{display:block;font-size:11.5px;font-weight:400;color:#a89e90;letter-spacing:1.5px;text-transform:uppercase;font-family:Arial,sans-serif;margin-top:1px;}
+.head-r{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:12.5px;color:#a89e90;font-family:Arial,sans-serif;}
+.live{width:8px;height:8px;border-radius:50%;background:#5dd47e;box-shadow:0 0 0 3px rgba(93,212,126,.2);}
+
+/* NAV */
+.nav{background:var(--card);border-bottom:1px solid var(--line);padding:0 32px;display:flex;gap:4px;flex-shrink:0;}
+.navbtn{padding:15px 22px;font-size:15.5px;color:var(--mute);cursor:pointer;border-bottom:2.5px solid transparent;transition:.18s;user-select:none;font-family:Georgia,serif;}
+.navbtn:hover{color:var(--terra);}
+.navbtn.active{color:var(--terra);border-bottom-color:var(--terra);font-weight:700;}
+
+.stage{flex:1;overflow:hidden;}
+.view{display:none;height:100%;overflow-y:auto;}
+.view.active{display:block;}
+
+/* ───────── HOME ───────── */
+.home{max-width:1180px;margin:0 auto;padding:34px 36px 50px;}
+.hero{margin-bottom:30px;}
+.hero h1{font-size:38px;font-weight:700;line-height:1.12;letter-spacing:-.5px;}
+.hero h1 em{color:var(--terra);font-style:italic;}
+.hero p{font-size:18px;color:var(--soft);margin-top:10px;max-width:680px;}
+.hero .date{font-family:Arial,sans-serif;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin-bottom:12px;}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px;}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;cursor:pointer;transition:.2s;position:relative;overflow:hidden;}
+.acard:hover{transform:translateY(-4px);box-shadow:0 14px 30px -12px rgba(60,40,20,.28);border-color:var(--terra);}
+.acard .ic{font-size:28px;margin-bottom:13px;display:block;}
+.acard h3{font-size:20px;font-weight:700;margin-bottom:5px;}
+.acard p{font-size:14px;color:var(--soft);line-height:1.45;font-family:Arial,sans-serif;}
+.acard .go{margin-top:13px;font-size:13px;color:var(--terra);font-weight:700;font-family:Arial,sans-serif;}
+
+.row2{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;}
+.block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;}
+.block h2{font-size:23px;font-weight:700;margin-bottom:4px;}
+.block .sub{font-size:13px;color:var(--mute);font-family:Arial,sans-serif;letter-spacing:.5px;margin-bottom:18px;}
+
+.course{display:flex;gap:15px;padding:15px 0;border-top:1px solid var(--line);cursor:pointer;transition:.15s;}
+.course:hover{padding-left:6px;}
+.course:first-of-type{border-top:none;}
+.cnum{width:42px;height:42px;border-radius:11px;background:var(--wash);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.cinfo h4{font-size:17px;font-weight:700;margin-bottom:3px;}
+.cinfo p{font-size:13.5px;color:var(--soft);font-family:Arial,sans-serif;line-height:1.4;}
+.cmeta{font-family:Arial,sans-serif;font-size:11.5px;color:var(--terra);margin-top:5px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;}
+
+.tipbox{background:linear-gradient(150deg,#2C2620,#3A322A);color:#F6F2EC;border-radius:16px;padding:24px 26px;margin-bottom:0;}
+.tipbox .tag{font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;}
+.tipbox h3{font-size:21px;font-weight:700;margin:9px 0;line-height:1.25;}
+.tipbox p{font-size:14.5px;color:#cdc3b5;line-height:1.55;font-family:Arial,sans-serif;}
+.statline{display:flex;gap:8px;margin-top:18px;}
+.stat{flex:1;background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;}
+.stat .n{font-size:27px;font-weight:700;color:var(--terra);line-height:1;}
+.stat .l{font-size:11.5px;color:var(--soft);margin-top:5px;font-family:Arial,sans-serif;line-height:1.3;}
+
+/* ───────── CHAT ───────── */
+.chat{max-width:920px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:18px 24px 20px;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;flex-shrink:0;}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 16px;font-size:14px;color:var(--terra);cursor:pointer;transition:.15s;font-family:Georgia,serif;}
+.chip:hover{background:var(--terra);color:#fff;border-color:var(--terra);}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-right:4px;}
+.m{display:flex;gap:12px;animation:fade .2s ease;}
+.m.user{flex-direction:row-reverse;}
+.av{width:40px;height:40px;border-radius:12px;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;font-family:Arial,sans-serif;}
+.m.user .av{background:var(--sage);}
+.bub{max-width:74%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.6;}
+.m.user .bub{background:var(--ink);color:#F6F2EC;border-color:var(--ink);}
+.bub h3{font-size:16px;color:var(--terra);margin:11px 0 6px;font-weight:700;}
+.bub h3:first-child{margin-top:0;}
+.bub ul{padding-left:20px;margin:6px 0;}
+.bub li{margin:4px 0;}
+.bub strong{color:var(--terra);font-weight:700;}
+.m.user .bub strong{color:var(--gold);}
+.bub code{background:#f0ece4;padding:2px 6px;border-radius:4px;font-size:14px;font-family:'Courier New',monospace;}
+.welc{text-align:center;padding:48px 24px;color:var(--soft);}
+.welc h3{font-size:28px;color:var(--ink);margin-bottom:10px;font-weight:700;}
+.welc h3 em{color:var(--terra);font-style:italic;}
+.welc p{font-size:17px;line-height:1.6;}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--terra);margin-left:2px;vertical-align:text-bottom;border-radius:1px;animation:blink .9s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+.typing{display:flex;gap:5px;padding:4px 0;}
+.typing span{width:8px;height:8px;background:var(--mute);border-radius:50%;animation:bnc 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:.2s;}.typing span:nth-child(3){animation-delay:.4s;}
+.inrow{display:flex;gap:11px;align-items:flex-end;flex-shrink:0;margin-top:14px;}
+.inbox{flex:1;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:11px 16px;transition:.15s;}
+.inbox:focus-within{border-color:var(--terra);}
+textarea{width:100%;border:none;outline:none;resize:none;font-family:Georgia,serif;font-size:16px;color:var(--ink);background:transparent;max-height:120px;line-height:1.45;}
+.send{background:var(--terra);color:#fff;border:none;border-radius:12px;padding:13px 28px;font-size:16px;font-weight:700;cursor:pointer;transition:.15s;font-family:Georgia,serif;flex-shrink:0;}
+.send:hover{background:var(--terra-d);}
+.send:disabled{background:var(--line);cursor:not-allowed;color:var(--mute);}
+
+/* ───────── DOCS ───────── */
+.docs{max-width:1140px;margin:0 auto;height:100%;display:flex;gap:20px;padding:20px 28px;}
+.dleft{width:290px;flex-shrink:0;background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;}
+.dnav{flex-shrink:0;}
+.dnb{display:block;width:100%;padding:14px 20px;font-size:15.5px;color:var(--soft);cursor:pointer;border:none;background:transparent;text-align:left;font-family:Georgia,serif;transition:.15s;border-bottom:1px solid var(--line);}
+.dnb:hover{background:var(--wash);color:var(--terra);}
+.dnb.active{background:var(--wash);color:var(--terra);font-weight:700;}
+.dform{flex:1;overflow-y:auto;padding:18px 18px 8px;}
+.fsec{font-family:Arial,sans-serif;font-size:11px;font-weight:700;color:var(--terra);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.fr{margin-bottom:13px;}
+.fl{font-family:Arial,sans-serif;font-size:13px;color:var(--soft);font-weight:600;margin-bottom:4px;display:block;}
+.fi,.ft{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:15px;font-family:Georgia,serif;color:var(--ink);background:var(--wash);outline:none;transition:.15s;}
+.fi:focus,.ft:focus{border-color:var(--terra);}
+.ft{resize:vertical;min-height:68px;}
+.genb{margin:0 18px 18px;padding:13px;background:var(--terra);color:#fff;border:none;border-radius:11px;font-size:16px;font-weight:700;cursor:pointer;font-family:Georgia,serif;transition:.15s;}
+.genb:hover{background:var(--terra-d);}
+.dright{flex:1;display:flex;flex-direction:column;gap:12px;overflow:hidden;}
+.dlabel{font-family:Arial,sans-serif;font-size:11px;font-weight:700;color:var(--terra);letter-spacing:2px;text-transform:uppercase;}
+.dout{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 32px;overflow-y:auto;font-size:16px;line-height:1.8;color:var(--ink);white-space:pre-wrap;}
+.dout.ph{color:#bbb1a3;font-style:italic;font-size:15px;}
+.dact{display:flex;gap:10px;flex-shrink:0;}
+.ob{padding:9px 18px;border:1.5px solid var(--terra);border-radius:9px;background:transparent;color:var(--terra);font-size:14.5px;cursor:pointer;transition:.15s;font-weight:700;font-family:Georgia,serif;}
+.ob:hover{background:var(--terra);color:#fff;}
+
+/* ───────── TEST & COURSES ───────── */
+.wrap{max-width:840px;margin:0 auto;padding:28px 28px 50px;}
+.phdr{margin-bottom:22px;}
+.phdr h1{font-size:33px;font-weight:700;letter-spacing:-.3px;}
+.phdr h1 em{color:var(--terra);font-style:italic;}
+.phdr p{font-size:17px;color:var(--soft);margin-top:7px;}
+.pbar{height:5px;background:var(--line);border-radius:3px;margin-top:18px;overflow:hidden;}
+.pfill{height:100%;background:var(--terra);border-radius:3px;transition:width .35s;width:0;}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:14px;}
+.qn{font-family:Arial,sans-serif;font-size:11.5px;color:var(--mute);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:9px;}
+.qt{font-size:19px;font-weight:700;margin-bottom:15px;line-height:1.35;}
+.op{display:flex;align-items:flex-start;gap:13px;padding:12px 15px;border:1.5px solid var(--line);border-radius:11px;cursor:pointer;margin-bottom:8px;transition:.15s;font-size:15.5px;line-height:1.4;}
+.op:hover{border-color:var(--terra);background:var(--wash);}
+.op.sel{border-color:var(--terra);background:var(--wash);}
+.op.ok{border-color:var(--green);background:#eef6f0;color:var(--green);}
+.op.bad{border-color:var(--red);background:#fbeeec;color:var(--red);}
+.ol{width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:1px;font-family:Arial,sans-serif;}
+.exp{display:none;margin-top:12px;padding:12px 15px;background:var(--wash);border-radius:11px;font-size:14.5px;color:var(--soft);line-height:1.55;font-family:Arial,sans-serif;}
+.exp.show{display:block;}
+.foot{display:flex;justify-content:flex-end;margin-top:18px;}
+.bigb{padding:14px 40px;background:var(--terra);color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;font-family:Georgia,serif;transition:.15s;}
+.bigb:hover{background:var(--terra-d);}
+.res{background:linear-gradient(150deg,#2C2620,#3A322A);color:#F6F2EC;border-radius:18px;padding:34px;text-align:center;margin-top:18px;}
+.res .sc{font-size:66px;font-weight:700;color:#fff;line-height:1;}
+.res .lv{font-size:17px;color:var(--gold);margin-top:8px;font-family:Arial,sans-serif;letter-spacing:1px;}
+.res .ds{font-size:16px;color:#cdc3b5;margin-top:15px;line-height:1.6;max-width:560px;margin-left:auto;margin-right:auto;font-family:Arial,sans-serif;}
+.res .rec{background:rgba(255,255,255,.07);border-radius:13px;padding:16px 20px;margin-top:20px;text-align:left;}
+.res .rec b{color:var(--gold);font-family:Arial,sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;}
+.res .rec ul{margin:8px 0 0;padding-left:20px;}
+.res .rec li{margin:5px 0;font-size:15px;color:#e6ddd0;font-family:Arial,sans-serif;}
+
+/* COURSES */
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:14px;display:flex;gap:18px;transition:.2s;}
+.ccard:hover{box-shadow:0 12px 26px -14px rgba(60,40,20,.25);}
+.ccard .ci{width:54px;height:54px;border-radius:14px;background:var(--wash);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:25px;flex-shrink:0;}
+.ccard h3{font-size:20px;font-weight:700;margin-bottom:5px;}
+.ccard p{font-size:14.5px;color:var(--soft);font-family:Arial,sans-serif;line-height:1.5;}
+.ctags{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap;}
+.ctag{font-family:Arial,sans-serif;font-size:11.5px;background:var(--wash);border:1px solid var(--line);color:var(--soft);padding:4px 11px;border-radius:20px;letter-spacing:.3px;}
+.ctag.lv{color:var(--terra);border-color:var(--terra);font-weight:700;}
+
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bnc{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
+
+/* ───────── МОБИЛЬНАЯ ВЕРСИЯ ───────── */
+@media (max-width:760px){
+  body{font-size:15px;}
+  .head{padding:0 15px;height:54px;gap:10px;}
+  .logo{width:33px;height:33px;font-size:15px;border-radius:9px;}
+  .brand{font-size:16px;}
+  .brand small{font-size:9.5px;letter-spacing:.8px;}
+  .head-r{display:none;}
+
+  /* меню — горизонтальная прокрутка */
+  .nav{padding:0 6px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;}
+  .nav::-webkit-scrollbar{display:none;}
+  .navbtn{padding:13px 14px;font-size:15px;white-space:nowrap;flex-shrink:0;}
+
+  /* ГЛАВНАЯ */
+  .home{padding:22px 16px 40px;}
+  .hero h1{font-size:26px;}
+  .hero p{font-size:15.5px;}
+  .hero .date{font-size:11px;letter-spacing:1.5px;}
+  .grid4{grid-template-columns:1fr 1fr;gap:11px;margin-bottom:22px;}
+  .acard{padding:17px 15px;border-radius:14px;}
+  .acard .ic{font-size:24px;margin-bottom:9px;}
+  .acard h3{font-size:17px;}
+  .acard p{font-size:12.5px;}
+  .acard .go{font-size:12px;margin-top:10px;}
+  .row2{grid-template-columns:1fr;gap:15px;}
+  .block{padding:20px;border-radius:14px;}
+  .block h2{font-size:20px;}
+  .cinfo h4{font-size:16px;}
+  .tipbox{padding:20px;border-radius:14px;}
+  .tipbox h3{font-size:18px;}
+  .stat .n{font-size:23px;}
+
+  /* ЧАТ */
+  .chat{padding:13px 13px 14px;}
+  .chips{gap:7px;margin-bottom:11px;}
+  .chip{font-size:13.5px;padding:7px 13px;}
+  .bub{max-width:87%;font-size:15.5px;padding:12px 15px;}
+  .av{width:34px;height:34px;font-size:12px;border-radius:10px;}
+  .welc{padding:34px 14px;}
+  .welc h3{font-size:22px;}
+  .welc p{font-size:15px;}
+  .inrow{gap:9px;margin-top:11px;}
+  .inbox{padding:10px 14px;}
+  textarea{font-size:16px;}
+  .send{padding:12px 19px;font-size:15.5px;}
+
+  /* ДОКУМЕНТЫ — вертикальная раскладка */
+  .docs{flex-direction:column;height:auto;min-height:100%;gap:13px;padding:15px 13px;}
+  .dleft{width:100%;height:auto;overflow:visible;}
+  .dform{flex:none;overflow:visible;padding:16px 16px 4px;}
+  .fi,.ft{font-size:16px;}
+  .dright{min-height:auto;}
+  .dout{min-height:330px;padding:22px 20px;font-size:15.5px;}
+  .dact{flex-wrap:wrap;}
+  .ob{flex:1;min-width:96px;text-align:center;padding:11px 12px;}
+
+  /* ТЕСТ И КУРСЫ */
+  .wrap{padding:20px 15px 44px;}
+  .phdr h1{font-size:25px;}
+  .phdr p{font-size:15px;}
+  .qc{padding:18px 17px;border-radius:14px;}
+  .qt{font-size:17px;}
+  .op{font-size:15px;padding:11px 13px;}
+  .exp{font-size:14px;}
+  .foot .bigb{width:100%;}
+  .res{padding:26px 20px;}
+  .res .sc{font-size:52px;}
+  .res .ds{font-size:15px;}
+  .res .bigb{width:100%!important;margin-left:0!important;}
+  .ccard{padding:18px 17px;gap:14px;}
+  .ccard .ci{width:46px;height:46px;font-size:21px;}
+  .ccard h3{font-size:18px;}
+  .ccard p{font-size:13.5px;}
+}
+
+/* очень узкие экраны */
+@media (max-width:430px){
+  .grid4{grid-template-columns:1fr;}
+  .hero h1{font-size:24px;}
+  .statline{flex-wrap:wrap;}
+  .stat{min-width:calc(33% - 6px);}
+}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="logo">КА</div>
+  <div class="brand">Кадровый Ассистент<small>Правительство Москвы</small></div>
+  <div class="head-r"><span class="live"></span>ИИ RouteAI · Gemini 3.1 Flash · прототип</div>
+</div>
+
+<div class="nav">
+  <div class="navbtn active" onclick="nav('home',this)">Главная</div>
+  <div class="navbtn" onclick="nav('chat',this)">Ассистент</div>
+  <div class="navbtn" onclick="nav('docs',this)">Документы</div>
+  <div class="navbtn" onclick="nav('test',this)">Цифровая грамотность</div>
+  <div class="navbtn" onclick="nav('courses',this)">Курсы</div>
+</div>
+
+<div class="stage">
+
+<!-- ═════════ HOME ═════════ -->
+<div id="v-home" class="view active">
+  <div class="home">
+    <div class="hero">
+      <div class="date" id="today"></div>
+      <h1>Добрый день. Чем <em>помочь</em> сегодня?</h1>
+      <p>Я объединяю ответы на кадровые вопросы, подготовку документов и развитие цифровых навыков — в одном окне.</p>
+    </div>
+
+    <div class="grid4">
+      <div class="acard" onclick="nav('chat',navEl(1))">
+        <span class="ic">💬</span><h3>Спросить</h3>
+        <p>Отпуска, аттестация, льготы, служба — ответ со ссылкой на закон.</p>
+        <div class="go">Открыть чат →</div>
+      </div>
+      <div class="acard" onclick="nav('docs',navEl(2))">
+        <span class="ic">📄</span><h3>Составить</h3>
+        <p>Заявления, записки, отчёты — готовый документ за секунды.</p>
+        <div class="go">К документам →</div>
+      </div>
+      <div class="acard" onclick="nav('test',navEl(3))">
+        <span class="ic">🎯</span><h3>Проверить себя</h3>
+        <p>Тест цифровой грамотности и безопасной работы с ИИ.</p>
+        <div class="go">Пройти тест →</div>
+      </div>
+      <div class="acard" onclick="nav('courses',navEl(4))">
+        <span class="ic">📚</span><h3>Учиться</h3>
+        <p>Каталог программ развития цифровых компетенций.</p>
+        <div class="go">Смотреть курсы →</div>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="block">
+        <h2>Популярные программы развития</h2>
+        <div class="sub">КАТАЛОГ ЦИФРОВЫХ КОМПЕТЕНЦИЙ · ВЫБОРОЧНО</div>
+        <div class="course" onclick="nav('courses',navEl(4))">
+          <div class="cnum">🤖</div>
+          <div class="cinfo"><h4>Основы работы с ИИ-инструментами</h4>
+          <p>Как применять чат-ассистентов в ежедневных задачах — без технического бэкграунда.</p>
+          <div class="cmeta">Базовый · 16 часов</div></div>
+        </div>
+        <div class="course" onclick="nav('courses',navEl(4))">
+          <div class="cnum">🔐</div>
+          <div class="cinfo"><h4>Цифровая безопасность и защита данных</h4>
+          <p>Персональные данные, безопасная переписка, что нельзя доверять внешним сервисам.</p>
+          <div class="cmeta">Обязательный · 12 часов</div></div>
+        </div>
+        <div class="course" onclick="nav('courses',navEl(4))">
+          <div class="cnum">📊</div>
+          <div class="cinfo"><h4>Анализ данных для решений</h4>
+          <p>Чтение и интерпретация данных для управленческих выводов.</p>
+          <div class="cmeta">Продвинутый · 24 часа</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="tipbox">
+          <div class="tag">Совет дня</div>
+          <h3>Никогда не вводите персональные данные в публичные ИИ-сервисы</h3>
+          <p>Имена, паспорта, адреса и служебную информацию нельзя передавать внешним чат-ботам. Для рабочих задач используйте только аттестованные ведомственные системы.</p>
+        </div>
+        <div class="statline">
+          <div class="stat"><div class="n">79-ФЗ</div><div class="l">основной закон о службе</div></div>
+          <div class="stat"><div class="n">40+</div><div class="l">программ обучения</div></div>
+          <div class="stat"><div class="n">5</div><div class="l">видов документов</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════ CHAT ═════════ -->
+<div id="v-chat" class="view">
+  <div class="chat">
+    <div class="chips">
+      <div class="chip" onclick="qs('Сколько дней ежегодного отпуска положено государственному гражданскому служащему?')">Дни отпуска</div>
+      <div class="chip" onclick="qs('Как проходит аттестация государственного гражданского служащего?')">Аттестация</div>
+      <div class="chip" onclick="qs('Какие ограничения и запреты установлены для госслужащих?')">Ограничения</div>
+      <div class="chip" onclick="qs('Какие льготы и социальные гарантии есть у госслужащих?')">Льготы и гарантии</div>
+      <div class="chip" onclick="qs('Как устроен кадровый резерв на государственной службе?')">Кадровый резерв</div>
+      <div class="chip" onclick="qs('Что такое конфликт интересов на госслужбе и как его избежать?')">Конфликт интересов</div>
+    </div>
+    <div class="msgs" id="msgs">
+      <div class="welc">
+        <h3>Здравствуйте 👋 Я ваш <em>кадровый помощник</em></h3>
+        <p>Спросите о прохождении службы, кадровых процедурах, правах и развитии.<br>Отвечаю со ссылками на конкретные нормы законодательства.</p>
+      </div>
+    </div>
+    <div class="inrow">
+      <div class="inbox">
+        <textarea id="inp" rows="1" placeholder="Введите вопрос…"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send();}"
+          oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+      </div>
+      <button class="send" id="sbtn" onclick="send()">Отправить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════ DOCS ═════════ -->
+<div id="v-docs" class="view">
+  <div class="docs">
+    <div class="dleft">
+      <div class="dnav">
+        <button class="dnb active" onclick="setDoc(this,'vacation')">Заявление на отпуск</button>
+        <button class="dnb" onclick="setDoc(this,'memo')">Служебная записка</button>
+        <button class="dnb" onclick="setDoc(this,'trip')">Отчёт о командировке</button>
+        <button class="dnb" onclick="setDoc(this,'explain')">Объяснительная записка</button>
+        <button class="dnb" onclick="setDoc(this,'ref')">Запрос справки</button>
+      </div>
+      <div class="dform" id="dform"></div>
+      <button class="genb" onclick="genDoc()">Сгенерировать ↗</button>
+    </div>
+    <div class="dright">
+      <div class="dlabel" id="dtl">Заявление на отпуск</div>
+      <div class="dout ph" id="dout">Выберите тип документа, заполните поля и нажмите «Сгенерировать» — ассистент составит готовый официальный текст.</div>
+      <div class="dact">
+        <button class="ob" onclick="copyDoc()">📋 Копировать</button>
+        <button class="ob" onclick="dlDocx()">📝 Скачать .docx</button>
+        <button class="ob" onclick="dlDoc()">💾 Скачать .txt</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════ TEST ═════════ -->
+<div id="v-test" class="view"><div class="wrap" id="tw"></div></div>
+
+<!-- ═════════ COURSES ═════════ -->
+<div id="v-courses" class="view"><div class="wrap" id="cw"></div></div>
+
+</div>
+
+<script>
+// ─── API CONFIG (не менять) ───
+const API_KEY='sk-OH3uJ0zeP2O5MJ_e_Tig2v2FL2b3rlpb';
+const MODEL='google/gemini-3.1-flash-lite';
+const ENDPOINT='https://routerai.ru/api/v1/chat/completions';
+
+const SYS=`Ты — Кадровый Ассистент, цифровой помощник государственных гражданских служащих Правительства Москвы.
+Область знаний:
+• ФЗ № 79-ФЗ «О государственной гражданской службе» (ключевые статьи)
+• Отпуска: 30 к.д. основной + дополнительные за выслугу и ненормированный день
+• Аттестация (ст. 48): раз в 3 года
+• Ограничения и запреты (ст. 16–18), конфликт интересов, подарки, декларирование доходов
+• Конкурсные процедуры, кадровый резерв (ст. 64), испытательный срок
+• Профразвитие (Указ № 68 от 21.02.2019): повышение квалификации, переподготовка, стажировка
+• Программы Правительства Москвы: «Урбан Лидер», МРА, talent.mos.ru, обучение МГУУ
+• Гарантии: медстрахование, пенсионное обеспечение, отпуска, выплаты
+• Цифровая грамотность и безопасная работа с ИИ
+Стиль: профессиональный, тёплый, структурированный. Используй **жирный** для ключевого, списки через -, ссылайся на статьи. На не-кадровые темы вежливо перенаправляй.`;
+
+function nav(name,el){
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('v-'+name).classList.add('active');
+  if(name==='test'&&!document.getElementById('tw').childNodes.length) buildTest();
+  if(name==='courses'&&!document.getElementById('cw').childNodes.length) buildCourses();
+  if(name==='docs'&&!document.getElementById('dform').childNodes.length) setDoc(document.querySelector('.dnb.active'),'vacation');
+}
+function navEl(i){return document.querySelectorAll('.navbtn')[i];}
+
+// ─── CHAT ───
+let history=[{role:'system',content:SYS}], busy=false;
+function qs(t){nav('chat',navEl(1));document.getElementById('inp').value=t;send();}
+async function send(){
+  if(busy)return;
+  const inp=document.getElementById('inp'),txt=inp.value.trim();if(!txt)return;
+  const M=document.getElementById('msgs');M.querySelector('.welc')?.remove();
+  addM('user',txt);history.push({role:'user',content:txt});
+  inp.value='';inp.style.height='auto';busy=true;document.getElementById('sbtn').disabled=true;
+  const typ=addTyping();
+
+  // буфер: текст приходит кусками, но на экран выводится плавно по буквам
+  let target='', shown=0, streamDone=false, b=null, raf=null;
+  const stick=()=>{const near=M.scrollHeight-M.scrollTop-M.clientHeight<90;if(near)M.scrollTop=M.scrollHeight;};
+  function tick(){
+    const backlog=target.length-shown;
+    if(backlog>0){
+      // 1 символ/кадр при малом отставании (≈плавно), ускоряемся если сервер обгоняет вывод
+      const step=Math.max(1,Math.ceil(backlog/24));
+      shown=Math.min(target.length,shown+step);
+      const done=streamDone&&shown>=target.length;
+      b.innerHTML=md(target.slice(0,shown))+(done?'':'<span class="caret"></span>');
+      stick();
+    }
+    if(streamDone&&shown>=target.length){b.innerHTML=md(target);stick();raf=null;return;}
+    raf=requestAnimationFrame(tick);
+  }
+
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+API_KEY},
+      body:JSON.stringify({model:MODEL,messages:history,stream:true})});
+    typ.remove();const el=addM('assistant','');b=el.querySelector('.bub');
+    b.innerHTML='<span class="caret"></span>';
+    raf=requestAnimationFrame(tick);
+    const rd=r.body.getReader(),dec=new TextDecoder();
+    while(true){const{done,value}=await rd.read();if(done)break;
+      for(const ln of dec.decode(value,{stream:true}).split('\n')){
+        if(!ln.startsWith('data: '))continue;const d=ln.slice(6).trim();if(d==='[DONE]')break;
+        try{const p=JSON.parse(d);target+=p.choices?.[0]?.delta?.content||'';}catch{}}}
+    streamDone=true;
+    history.push({role:'assistant',content:target});
+    // дождаться, пока «печать» догонит полученный текст
+    await new Promise(res=>{const c=setInterval(()=>{if(!raf||shown>=target.length){clearInterval(c);res();}},40);});
+  }catch(e){if(raf)cancelAnimationFrame(raf);typ?.remove();if(b)b.innerHTML='Ошибка подключения к серверу. Проверьте интернет-соединение.';else addM('assistant','Ошибка подключения к серверу. Проверьте интернет-соединение.');}
+  busy=false;document.getElementById('sbtn').disabled=false;stick();
+}
+function addM(role,t){const c=document.getElementById('msgs');const d=document.createElement('div');d.className='m '+role;
+  d.innerHTML=`<div class="av">${role==='assistant'?'КА':'Вы'}</div><div class="bub">${role==='assistant'?md(t):esc(t)}</div>`;
+  c.appendChild(d);c.scrollTop=99999;return d;}
+function addTyping(){const c=document.getElementById('msgs');const d=document.createElement('div');d.className='m assistant';
+  d.innerHTML='<div class="av">КА</div><div class="bub"><div class="typing"><span></span><span></span><span></span></div></div>';
+  c.appendChild(d);c.scrollTop=99999;return d;}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function md(t){return t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>')
+  .replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^#{1,3} (.+)$/gm,'<h3>$1</h3>')
+  .replace(/^[-•] (.+)$/gm,'<li>$1</li>').replace(/(<li>[\s\S]*?<\/li>)/g,'<ul>$1</ul>')
+  .replace(/\n\n+/g,'<br><br>').replace(/\n(?!<)/g,'<br>');}
+
+// ─── DOCS ───
+const DOCS={
+  vacation:{label:'Заявление на отпуск',fields:[
+    {id:'fio',l:'ФИО',ph:'Иванова Мария Сергеевна'},{id:'pos',l:'Должность',ph:'Главный специалист'},
+    {id:'dept',l:'Подразделение',ph:'Отдел кадрового делопроизводства'},{id:'boss',l:'Руководитель',ph:'Петров Иван Николаевич'},
+    {id:'dfrom',l:'Дата начала',t:'date'},{id:'days',l:'Количество дней',ph:'28'}],
+    prompt:d=>`Составь официальное заявление на ежегодный оплачиваемый отпуск госслужащего (ФЗ-79). ФИО: ${d.fio}; должность: ${d.pos}; подразделение: ${d.dept}; руководитель: ${d.boss}; с: ${d.dfrom}; дней: ${d.days}. Только текст заявления.`},
+  memo:{label:'Служебная записка',fields:[
+    {id:'from_',l:'От кого',ph:'Иванова М.С., главный специалист'},{id:'to_',l:'Кому',ph:'Петрову И.Н., начальнику управления'},
+    {id:'subj',l:'Тема',ph:'О направлении на повышение квалификации'},{id:'body',l:'Суть',t:'ta',ph:'Прошу согласовать направление на курс 15–19 сентября 2026 г.'}],
+    prompt:d=>`Составь служебную записку. От: ${d.from_}. Кому: ${d.to_}. Тема: ${d.subj}. Суть: ${d.body}. Деловой стиль госдокументооборота. Только текст.`},
+  trip:{label:'Отчёт о командировке',fields:[
+    {id:'fio',l:'ФИО',ph:'Иванова Мария Сергеевна'},{id:'pos',l:'Должность',ph:'Ведущий специалист'},
+    {id:'dest',l:'Место',ph:'г. Казань'},{id:'dfr',l:'Начало',t:'date'},{id:'dto',l:'Окончание',t:'date'},
+    {id:'goal',l:'Цель',ph:'Участие в совещании по цифровизации'},{id:'res',l:'Результаты',t:'ta',ph:'Получены материалы для адаптации практики.'}],
+    prompt:d=>`Составь официальный отчёт о служебной командировке: ФИО ${d.fio}, должность ${d.pos}, место ${d.dest}, период ${d.dfr}–${d.dto}, цель: ${d.goal}, результаты: ${d.res}. Только текст отчёта.`},
+  explain:{label:'Объяснительная записка',fields:[
+    {id:'fio',l:'ФИО',ph:'Иванова Мария Сергеевна'},{id:'pos',l:'Должность',ph:'Главный специалист'},
+    {id:'boss',l:'Кому',ph:'Начальнику отдела кадров'},{id:'sit',l:'Обстоятельства',t:'ta',ph:'Отсутствие на месте 12.06.2026 с 10:00 до 12:30 — посещение врача, документ прилагаю.'}],
+    prompt:d=>`Составь объяснительную записку госслужащего: ФИО ${d.fio}, должность ${d.pos}, адресат: ${d.boss}, обстоятельства: ${d.sit}. Официальный стиль. Только текст.`},
+  ref:{label:'Запрос справки',fields:[
+    {id:'fio',l:'ФИО',ph:'Иванова Мария Сергеевна'},{id:'pos',l:'Должность',ph:'Главный специалист'},
+    {id:'rtype',l:'Вид справки',ph:'о доходах за 2025 год'},{id:'purp',l:'Куда',ph:'по месту требования'}],
+    prompt:d=>`Составь официальный запрос на выдачу справки госслужащего: ФИО ${d.fio}, должность ${d.pos}, справка: ${d.rtype}, назначение: ${d.purp}. Только текст запроса.`}
+};
+let curDoc='vacation';
+function setDoc(btn,type){
+  document.querySelectorAll('.dnb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');curDoc=type;
+  const c=DOCS[type];document.getElementById('dtl').textContent=c.label;
+  document.getElementById('dform').innerHTML='<div class="fsec">'+c.label+'</div>'+c.fields.map(f=>`
+    <div class="fr"><label class="fl">${f.l}</label>${
+      f.t==='ta'?`<textarea class="ft" id="df_${f.id}" placeholder="${f.ph||''}"></textarea>`:
+      f.t==='date'?`<input class="fi" type="date" id="df_${f.id}">`:
+      `<input class="fi" type="text" id="df_${f.id}" placeholder="${f.ph||''}">`}</div>`).join('');
+  document.querySelectorAll('#dform input[type=date]').forEach(e=>e.value=new Date().toISOString().slice(0,10));
+}
+async function genDoc(){
+  const c=DOCS[curDoc],d={};c.fields.forEach(f=>d[f.id]=(document.getElementById('df_'+f.id)?.value?.trim()||'(не указано)'));
+  const o=document.getElementById('dout');o.className='dout';o.textContent='Генерация…';
+  try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+API_KEY},
+    body:JSON.stringify({model:MODEL,stream:false,messages:[
+      {role:'system',content:'Ты составляешь официальные документы госделопроизводства России. Отвечай ТОЛЬКО текстом документа — без пояснений и markdown.'},
+      {role:'user',content:c.prompt(d)}]})});
+    const j=await r.json();o.textContent=j.choices?.[0]?.message?.content||'Ошибка API';
+  }catch{o.textContent='Ошибка подключения.';}
+}
+function copyDoc(){navigator.clipboard.writeText(document.getElementById('dout').textContent).then(()=>{const b=event.target,t=b.textContent;b.textContent='✓ Скопировано';setTimeout(()=>b.textContent=t,2000);});}
+function dlDoc(){const t=document.getElementById('dout').textContent,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=DOCS[curDoc].label+'.txt';a.click();}
+
+// ─── DOCX (чистый JS, без библиотек: OOXML + ZIP/STORE) ───
+const _crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function _crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=_crcT[(c^b[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
+function _zip(files){
+  const chunks=[],central=[];let off=0;const T=0,D=0x21;
+  for(const f of files){
+    const nm=f.name,crc=_crc32(f.bytes),lh=new Uint8Array(30+nm.length),dv=new DataView(lh.buffer);
+    dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(6,0,true);dv.setUint16(8,0,true);
+    dv.setUint16(10,T,true);dv.setUint16(12,D,true);dv.setUint32(14,crc,true);
+    dv.setUint32(18,f.bytes.length,true);dv.setUint32(22,f.bytes.length,true);
+    dv.setUint16(26,nm.length,true);dv.setUint16(28,0,true);
+    for(let i=0;i<nm.length;i++)lh[30+i]=nm.charCodeAt(i);
+    chunks.push(lh,f.bytes);central.push({nm,crc,sz:f.bytes.length,off});off+=lh.length+f.bytes.length;
+  }
+  const cdStart=off;
+  for(const c of central){
+    const ch=new Uint8Array(46+c.nm.length),dv=new DataView(ch.buffer);
+    dv.setUint32(0,0x02014b50,true);dv.setUint16(4,20,true);dv.setUint16(6,20,true);dv.setUint16(8,0,true);
+    dv.setUint16(10,0,true);dv.setUint16(12,T,true);dv.setUint16(14,D,true);dv.setUint32(16,c.crc,true);
+    dv.setUint32(20,c.sz,true);dv.setUint32(24,c.sz,true);dv.setUint16(28,c.nm.length,true);
+    dv.setUint16(30,0,true);dv.setUint16(32,0,true);dv.setUint16(34,0,true);dv.setUint16(36,0,true);
+    dv.setUint32(38,0,true);dv.setUint32(42,c.off,true);
+    for(let i=0;i<c.nm.length;i++)ch[46+i]=c.nm.charCodeAt(i);
+    chunks.push(ch);off+=ch.length;
+  }
+  const eo=new Uint8Array(22),dv=new DataView(eo.buffer);
+  dv.setUint32(0,0x06054b50,true);dv.setUint16(8,central.length,true);dv.setUint16(10,central.length,true);
+  dv.setUint32(12,off-cdStart,true);dv.setUint32(16,cdStart,true);chunks.push(eo);
+  let tot=0;chunks.forEach(c=>tot+=c.length);const out=new Uint8Array(tot);let p=0;
+  chunks.forEach(c=>{out.set(c,p);p+=c.length;});return out;
+}
+function _xe(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function dlDocx(){
+  const out=document.getElementById('dout');
+  if(out.classList.contains('ph')||!out.textContent.trim())return;
+  const paras=out.textContent.replace(/\r/g,'').split('\n').map(line=>{
+    const runs=line.trim()===''
+      ?''
+      :`<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="28"/></w:rPr><w:t xml:space="preserve">${_xe(line)}</w:t></w:r>`;
+    return `<w:p><w:pPr><w:spacing w:after="140" w:line="312" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr>${runs}</w:p>`;
+  }).join('');
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paras}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  const enc=new TextEncoder();
+  const zip=_zip([
+    {name:'[Content_Types].xml',bytes:enc.encode(ct)},
+    {name:'_rels/.rels',bytes:enc.encode(rels)},
+    {name:'word/document.xml',bytes:enc.encode(doc)},
+  ]);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([zip],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+  a.download=DOCS[curDoc].label+'.docx';a.click();
+}
+
+// ─── TEST: real digital literacy ───
+const QS=[
+  {q:'Что такое большая языковая модель (LLM), на которой работают ИИ-ассистенты?',
+   opts:['Программа, обученная на больших объёмах текста и предсказывающая следующее слово','Поисковая система, выдающая ссылки на сайты','База данных всех законов с точными ответами','Робот с физическим телом и камерой'],ok:0,
+   exp:'LLM (large language model) обучена на огромных массивах текста и генерирует ответ, предсказывая наиболее вероятное продолжение. Это не база фактов — поэтому ответы нужно проверять.'},
+  {q:'Что из перечисленного является персональными данными?',
+   opts:['ФИО, паспорт, адрес и номер телефона гражданина','Название федерального закона','Курс валюты на сегодня','Часы работы ведомства'],ok:0,
+   exp:'Персональные данные — любая информация о конкретном человеке (ФИО, паспорт, адрес, телефон). Их защита регулируется ФЗ-152; передавать их посторонним сервисам нельзя.'},
+  {q:'Что НЕЛЬЗЯ вводить в публичный ИИ-чат (например, при подготовке документа)?',
+   opts:['Реальные персональные данные граждан и служебную информацию','Общий вопрос о структуре документа','Пример обезличенного текста','Вопрос о правилах оформления'],ok:0,
+   exp:'Публичные ИИ-сервисы могут сохранять введённые данные. Реальные ПДн и служебную информацию вводить запрещено — используйте обезличенные формулировки или аттестованные системы.'},
+  {q:'ИИ-ассистент уверенно сообщил номер статьи закона. Ваши действия?',
+   opts:['Проверить ссылку в официальном источнике перед использованием','Сразу вставить в официальный документ','Поверить, раз ответ уверенный','Переслать коллегам как факт'],ok:0,
+   exp:'ИИ может «галлюцинировать» — выдавать правдоподобные, но неверные сведения. Любые факты, номера статей и цифры для официальных документов обязательно сверяют с первоисточником.'},
+  {q:'Что означает термин «галлюцинация» применительно к ИИ?',
+   opts:['ИИ выдаёт уверенный, но фактически неверный ответ','ИИ отключается от перегрузки','ИИ показывает картинки вместо текста','ИИ намеренно обманывает пользователя'],ok:0,
+   exp:'«Галлюцинация» — когда модель генерирует убедительный, но ложный ответ. Это следствие того, как устроены LLM, а не злого умысла. Главная защита — проверка фактов.'},
+  {q:'Для чего нужна двухфакторная аутентификация при входе в служебные системы?',
+   opts:['Дополнительная защита: пароль + код подтверждения','Чтобы быстрее входить в систему','Чтобы не запоминать пароль','Для ускорения работы компьютера'],ok:0,
+   exp:'Двухфакторная аутентификация требует второй фактор (код из СМС или приложения) помимо пароля. Даже если пароль украдут, без второго фактора в систему не войти.'},
+  {q:'Что такое «промпт» в работе с ИИ-ассистентом?',
+   opts:['Запрос или инструкция, которую вы формулируете для модели','Название модели ИИ','Ошибка в программе','Кнопка отправки сообщения'],ok:0,
+   exp:'Промпт — это ваш текстовый запрос. Чем точнее и конкретнее он сформулирован (контекст, роль, формат ответа), тем полезнее результат. Это навык, которому учат на курсах.'},
+  {q:'Какая задача — подходящая и безопасная для ИИ-ассистента на госслужбе?',
+   opts:['Черновик типового письма с последующей проверкой человеком','Окончательное решение о приёме на службу','Самостоятельная подпись документов','Хранение паспортных данных граждан'],ok:0,
+   exp:'ИИ хорошо помогает с черновиками, структурой, поиском по нормам — но итоговое решение и ответственность остаются за человеком. Юридически значимые решения нельзя отдавать алгоритму (ст. 16 ФЗ-152).'},
+];
+let ans={},submitted=false;
+function buildTest(){
+  document.getElementById('tw').innerHTML=`
+    <div class="phdr"><h1>Цифровая <em>грамотность</em></h1>
+      <p>8 практических вопросов о безопасной работе с ИИ и данными. Без подготовки — проверьте себя.</p>
+      <div class="pbar"><div class="pfill" id="pf"></div></div></div>
+    ${QS.map((q,i)=>`<div class="qc" id="qc${i}">
+      <div class="qn">Вопрос ${i+1} из ${QS.length}</div>
+      <div class="qt">${q.q}</div>
+      ${q.opts.map((o,j)=>`<div class="op" id="op${i}_${j}" onclick="pick(${i},${j})"><div class="ol">${'АБВГ'[j]}</div><span>${o}</span></div>`).join('')}
+      <div class="exp" id="ex${i}">${q.exp}</div></div>`).join('')}
+    <div class="foot"><button class="bigb" onclick="submitTest()">Проверить ответы</button></div>
+    <div id="rarea"></div>`;
+}
+function pick(qi,oi){if(submitted)return;ans[qi]=oi;
+  document.querySelectorAll(`#qc${qi} .op`).forEach((e,j)=>e.classList.toggle('sel',j===oi));
+  document.getElementById('pf').style.width=(Object.keys(ans).length/QS.length*100)+'%';}
+function submitTest(){
+  submitted=true;let sc=0;
+  QS.forEach((q,i)=>{const ch=ans[i];
+    document.querySelectorAll(`#qc${i} .op`).forEach((e,j)=>{e.classList.remove('sel');
+      if(j===q.ok)e.classList.add('ok');else if(j===ch&&ch!==q.ok)e.classList.add('bad');});
+    document.getElementById('ex'+i).classList.add('show');if(ch===q.ok)sc++;});
+  const pct=Math.round(sc/QS.length*100);
+  let lv,ds,recs;
+  if(pct>=87){lv='Продвинутый уровень';ds='Отличный результат. Вы уверенно и безопасно работаете с цифровыми инструментами и ИИ.';
+    recs=['Анализ данных для управленческих решений','Промпт-инжиниринг для госслужащих'];}
+  else if(pct>=50){lv='Базовый уровень';ds='Хорошая основа. Стоит закрепить темы безопасности данных и работы с ИИ.';
+    recs=['Основы работы с ИИ-инструментами','Цифровая безопасность и защита данных'];}
+  else{lv='Начальный уровень';ds='Рекомендуем начать с вводных программ цифровой грамотности.';
+    recs=['Цифровая безопасность и защита данных','Основы работы с ИИ-инструментами'];}
+  document.getElementById('rarea').innerHTML=`<div class="res">
+    <div class="sc">${sc}/${QS.length}</div><div class="lv">${pct}% · ${lv}</div>
+    <div class="ds">${ds}</div>
+    <div class="rec"><b>Рекомендованные курсы</b><ul>${recs.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+    <button class="bigb" style="margin-top:20px;background:rgba(255,255,255,.12)" onclick="resetTest()">Пройти ещё раз</button>
+    <button class="bigb" style="margin-top:20px;margin-left:8px" onclick="nav('courses',navEl(4))">К курсам →</button>
+  </div>`;
+  document.getElementById('rarea').scrollIntoView({behavior:'smooth'});
+}
+function resetTest(){ans={};submitted=false;buildTest();document.getElementById('v-test').scrollTop=0;}
+
+// ─── COURSES ───
+const COURSES=[
+  {ic:'🤖',t:'Основы работы с ИИ-инструментами',d:'Как применять чат-ассистентов в ежедневных задачах: формулировка запросов, проверка ответов, типичные сценарии для кадровой и аналитической работы. Без технического бэкграунда.',tags:['Базовый','16 часов','Онлайн']},
+  {ic:'🔐',t:'Цифровая безопасность и защита данных',d:'Персональные данные и ФЗ-152, безопасная переписка, двухфакторная аутентификация, что нельзя доверять внешним сервисам. Практические кейсы из работы госоргана.',tags:['Обязательный','12 часов','Онлайн']},
+  {ic:'📊',t:'Анализ данных для управленческих решений',d:'Чтение и интерпретация данных, построение простых отчётов, выявление закономерностей. Как превращать таблицы в обоснованные управленческие выводы.',tags:['Продвинутый','24 часа','Очно-заочно']},
+  {ic:'⚖️',t:'Этика и право в применении ИИ',d:'Где проходит граница ответственности человека и алгоритма, требования законодательства, конфликт интересов и недопустимость автоматических юридически значимых решений.',tags:['Базовый','8 часов','Онлайн']},
+  {ic:'✍️',t:'Промпт-инжиниринг для госслужащих',d:'Как формулировать запросы к ИИ, чтобы получать точный и полезный результат: контекст, роль, формат, ограничения. Разбор удачных и неудачных промптов.',tags:['Продвинутый','10 часов','Онлайн']},
+  {ic:'🏛️',t:'Цифровая трансформация государственного управления',d:'Обзор национальных проектов, ФГИС ЕИСУКС, зарубежного опыта и направлений развития кадровых процессов. Контекст, в котором развиваются цифровые компетенции.',tags:['Базовый','14 часов','Онлайн']},
+];
+function buildCourses(){
+  document.getElementById('cw').innerHTML=`
+    <div class="phdr"><h1>Каталог <em>программ развития</em></h1>
+      <p>Цифровые и управленческие компетенции для государственных служащих. Запись — через Управление кадровых сервисов.</p></div>
+    ${COURSES.map(c=>`<div class="ccard"><div class="ci">${c.ic}</div>
+      <div><h3>${c.t}</h3><p>${c.d}</p>
+      <div class="ctags">${c.tags.map((t,i)=>`<span class="ctag ${i===0?'lv':''}">${t}</span>`).join('')}</div></div></div>`).join('')}`;
+}
+
+// ─── INIT ───
+const DOW=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const now=new Date();
+document.getElementById('today').textContent=`${DOW[now.getDay()]}, ${now.getDate()} ${MON[now.getMonth()]} ${now.getFullYear()}`.toUpperCase();
+setDoc(document.querySelector('.dnb.active'),'vacation');
+</script>
+</body>
+</html>
